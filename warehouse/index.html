@@ -313,7 +313,7 @@ try{
   if(pulse!=null&&pal[pulse]){const v=(Math.sin(performance.now()/220)+1)/2;pal[pulse].userData.box.material.emissive.setRGB(.05+.18*v,.2*v,.28*v)}
   R.render(S,cam)};
  loop();
-}catch(err){$('nogl').style.display='grid';$('gl').style.display='none'}
+}catch(err){$('nogl').textContent=window.THREE?"This browser has 3D graphics (WebGL) turned off, so the floor map can't show here. The tables and lists still work.":"The 3D library didn't load, so the floor map can't show right now. The tables and lists still work.";$('nogl').style.display='grid';$('gl').style.display='none'}
 
 /* receiving */
 const dlg=$('dlg');
