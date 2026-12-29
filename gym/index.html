@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinderline Boxing Control Center</title>
+<meta name="claude:search" content="A working mock-up of a gym management system for a made-up boxing gym, Cinderline Boxing. Staff switch between a dashboard, a class sign-up clipboard with an auto-filled member card, a weekly schedule, a member roster, a members leaderboard with a live points feed, a public gym page and a locations directory where each location glows in its own colors. Dark carbon-fiber panels, smoked glass, red neon edge glow and white hexagon arena lights. A gym admin dashboard or boxing gym software demo.">
+<meta name="description" content="Gym management mock-up for a made-up boxing gym. Built by TheProffit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07070a;--ink:#f3f3f5;--mute:#9b9ba6;--g:#ff2b2b;--g2:#ff6b6b;--edge:rgba(255,255,255,.12);--ok:#35e07a;--gold:#f3c14b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(ellipse 70% 40% at 50% -10%,rgba(255,43,43,.18),transparent 70%),repeating-linear-gradient(45deg,#0c0c10 0 3px,#08080b 3px 6px);background-attachment:fixed}
+a{color:inherit}
+h1,h2,h3{font-family:"Saira Condensed",sans-serif;font-weight:700;line-height:1;margin:0;text-transform:uppercase}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.demo{background:#000;color:var(--mute);font-size:13px;text-align:center;padding:6px 12px;border-bottom:1px solid var(--edge)}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:18px;padding:0 22px;min-height:64px;background:rgba(0,0,0,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid var(--g);box-shadow:0 2px 18px rgba(255,43,43,.45);overflow:hidden}
+.top::after{content:"";position:absolute;right:120px;top:-20px;width:320px;height:90px;opacity:.35;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='46' viewBox='0 0 80 46'%3E%3Cpath d='M20 1h20l10 22-10 22H20L10 23z' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E") repeat;pointer-events:none}
+.brand{font-family:"Saira Condensed",sans-serif;font-weight:800;font-size:28px;letter-spacing:.02em;white-space:nowrap}
+.brand b{color:var(--g);text-shadow:0 0 14px rgba(255,43,43,.7)}
+.top .sep{width:1px;height:30px;background:var(--edge)}
+.top .sub{font-family:"Saira Condensed",sans-serif;font-size:22px;font-weight:600;white-space:nowrap}
+.top time{margin-left:auto;font-family:"Saira Condensed",sans-serif;font-size:24px;font-weight:700;position:relative;z-index:1}
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 100px)}
+.side{border-right:2px solid rgba(255,43,43,.55);box-shadow:2px 0 18px rgba(255,43,43,.18);padding:18px 0;background:rgba(0,0,0,.45)}
+.side nav{display:grid;position:sticky;top:84px}
+.side a{display:flex;align-items:center;gap:10px;text-decoration:none;padding:12px 22px;font-family:"Saira Condensed",sans-serif;font-size:20px;font-weight:600;color:#c9c9d1;border-left:3px solid transparent}
+.side a:hover{color:#fff;background:rgba(255,255,255,.03)}
+.side a[aria-current=page]{color:var(--g);background:linear-gradient(90deg,rgba(255,43,43,.22),transparent);border-left-color:var(--g);text-shadow:0 0 10px rgba(255,43,43,.5)}
+.side small{display:block;padding:18px 22px 6px;color:var(--mute);font-size:12px}
+main{padding:26px clamp(14px,3vw,34px) 60px}
+.view{display:none}.view.on{display:block}
+.vh{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.vh h1{font-size:clamp(34px,5vw,54px)}
+.vh p{margin:4px 0 0;color:var(--mute)}
+.panel{position:relative;background:linear-gradient(155deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 40%,rgba(255,43,43,.06));border:1px solid var(--edge);border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px rgba(255,43,43,.25),0 0 22px rgba(255,43,43,.14);padding:18px;overflow:hidden}
+.panel h2{font-size:24px;margin-bottom:14px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat{text-align:center;padding:22px 12px}
+.stat span{font-family:"Saira Condensed",sans-serif;font-size:20px;font-weight:600;text-transform:uppercase}
+.stat b{display:block;font-family:"Saira Condensed",sans-serif;font-weight:800;font-size:clamp(46px,6vw,74px);line-height:1;color:#fff;text-shadow:0 0 8px var(--g),0 0 26px rgba(255,43,43,.8)}
+.cls h3{font-size:24px}
+.cls .st{color:var(--mute);font-family:"Saira Condensed",sans-serif;font-size:19px}
+.cls .row{display:flex;justify-content:space-between;margin-top:12px;font-family:"Saira Condensed",sans-serif;font-size:18px}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%}
+.tag{display:inline-block;font-family:"Saira Condensed",sans-serif;font-weight:700;font-size:15px;padding:2px 10px;border-radius:999px;border:1px solid}
+.open{color:var(--ok);border-color:var(--ok)}.full{color:var(--g);border-color:var(--g)}.closed{color:var(--mute);border-color:var(--mute)}
+.light{display:inline-block;width:14px;height:14px;border-radius:50%;background:#2a2a30;margin-right:6px;vertical-align:-2px}
+.light.on{background:var(--ok);box-shadow:0 0 10px var(--ok)}.light.wait{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.list li:last-child{border:0}
+.list small{display:block;color:var(--mute)}
+.chat{display:flex;flex-direction:column;min-height:280px}
+.chat .list{flex:1}
+.send{display:flex;gap:8px;margin-top:10px}
+input,select{font:16px Barlow,sans-serif;color:var(--ink);background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:11px 12px;min-height:46px;width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 18px;border-radius:9px;border:1px solid var(--g);background:rgba(255,43,43,.12);font-family:"Saira Condensed",sans-serif;font-weight:700;font-size:19px;text-transform:uppercase;box-shadow:0 0 14px rgba(255,43,43,.35);white-space:nowrap;text-decoration:none}
+.btn.big{min-height:64px;font-size:28px;width:100%;background:linear-gradient(180deg,#ff3b3b,#b80e0e);border-color:#ff8a8a;box-shadow:0 0 28px rgba(255,43,43,.75),inset 0 1px 0 rgba(255,255,255,.4)}
+.hex{width:26px;height:26px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:#fff;display:inline-grid;place-items:center}
+.hex::after{content:"";width:20px;height:20px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:#c81616}
+.board{max-width:620px;margin:20px auto 0;position:relative;padding:58px 22px 26px;border-radius:22px;background:repeating-linear-gradient(45deg,#18181c 0 4px,#101013 4px 8px);border:1px solid #2c2c33;box-shadow:0 30px 60px rgba(0,0,0,.7),0 0 30px rgba(255,43,43,.18)}
+.clip{position:absolute;top:-16px;left:50%;width:190px;height:52px;margin-left:-95px;border-radius:10px 10px 6px 6px;background:linear-gradient(180deg,#e6e6ea,#8d8d96 45%,#55555d);box-shadow:0 0 0 2px #ff2b2b,0 0 22px rgba(255,43,43,.9)}
+.clip::after{content:"";position:absolute;left:30px;right:30px;top:14px;height:10px;border-radius:6px;background:#2a2a30}
+.sheet{border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(160,255,230,.22);padding:22px;position:relative}
+.logo2{display:block;width:max-content;margin:0 auto 4px;padding:6px 18px;border:2px solid #cfcfd6;border-radius:8px;text-align:center;font-family:"Saira Condensed",sans-serif;font-weight:800;font-size:30px;line-height:.95;text-transform:uppercase}
+.logo2 i{display:block;font-style:normal;color:var(--g)}
+.sheet h3{text-align:center;font-size:24px;margin:12px 0 16px;color:#ddd}
+.lic{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;padding:14px;border-radius:10px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14);margin-bottom:18px}
+.lic .cap{grid-column:1/-1;text-align:center;font-family:"Saira Condensed",sans-serif;font-size:15px;color:#cfcfd6;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:6px}
+.lic svg{width:88px;height:104px;border-radius:6px;background:#2a2a30}
+.lic dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+.lic dt{font-size:12px;color:var(--mute)}.lic dd{margin:0;font-family:"Saira Condensed",sans-serif;font-weight:700;font-size:20px}
+.fr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:10px}
+.fr label{font-family:"Saira Condensed",sans-serif;font-size:19px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:42px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:transparent;font-family:"Saira Condensed",sans-serif;font-size:17px;color:#bbb}
+.chips button[aria-pressed=true]{border-color:#fff;color:#fff;box-shadow:0 0 10px rgba(255,255,255,.35)}
+.stamp{display:none;position:absolute;top:38%;left:50%;transform:translate(-50%,-50%) rotate(-14deg);border:5px solid var(--ok);color:var(--ok);font-family:"Saira Condensed",sans-serif;font-weight:800;font-size:clamp(44px,9vw,74px);padding:2px 22px;border-radius:12px;text-shadow:0 0 18px rgba(53,224,122,.7);box-shadow:0 0 24px rgba(53,224,122,.5);background:rgba(0,0,0,.35);white-space:nowrap}
+.stamp.on{display:block}
+.note{text-align:center;color:var(--mute);font-size:14px;margin:12px 0 0}
+.cal{display:grid;grid-template-columns:70px repeat(6,minmax(120px,1fr));gap:6px;min-width:820px}
+.cal .h{font-family:"Saira Condensed",sans-serif;font-weight:700;font-size:20px;text-align:center;padding:6px;color:#ddd}
+.cal .t{font-family:"Saira Condensed",sans-serif;color:var(--mute);font-size:16px;padding-top:6px}
+.cal .c{min-height:64px;border-radius:8px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05)}
+.ev{height:100%;border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.25;border:1px solid;background:rgba(0,0,0,.4)}
+.ev b{display:block;font-family:"Saira Condensed",sans-serif;font-size:17px}
+.scroll{overflow-x:auto;padding-bottom:6px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:42px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;font-family:"Saira Condensed",sans-serif;font-size:18px}
+.filters button[aria-pressed=true]{border-color:var(--g);color:#fff;background:rgba(255,43,43,.18);box-shadow:0 0 10px rgba(255,43,43,.4)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.mem{text-align:center;padding:18px 14px}
+.mem svg{width:84px;height:84px;border-radius:50%;background:#1c1c22;border:2px solid var(--c);box-shadow:0 0 14px var(--c)}
+.mem h3{font-size:24px;margin:10px 0 4px}
+.mem .lv{font-family:"Saira Condensed",sans-serif;font-size:16px;color:var(--c)}
+.mem dl{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 0;border-top:1px solid rgba(255,255,255,.08);padding-top:10px}
+.mem dt{font-size:12px;color:var(--mute)}.mem dd{margin:0;font-family:"Saira Condensed",sans-serif;font-weight:700;font-size:22px}
+.lb{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px}
+.lbwrap{--lb:#2f7bff}
+.lbwrap .panel{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px color-mix(in srgb,var(--lb) 60%,transparent),0 0 26px color-mix(in srgb,var(--lb) 35%,transparent)}
+.season{font-family:"Saira Condensed",sans-serif;font-weight:700;font-size:22px;padding:2px 14px;border:1px solid var(--lb);color:var(--lb);border-radius:8px;box-shadow:0 0 12px color-mix(in srgb,var(--lb) 60%,transparent)}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:10px;margin:8px 0 22px}
+.pod{text-align:center}
+.pod .av{width:76px;height:76px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-family:"Saira Condensed",sans-serif;font-weight:800;font-size:30px;border:3px solid var(--pc);box-shadow:0 0 18px var(--pc);background:#111}
+.pod .box{border-radius:10px 10px 0 0;border:1px solid var(--pc);background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 35%,transparent),rgba(0,0,0,.2));padding:12px 6px;box-shadow:0 0 18px color-mix(in srgb,var(--pc) 40%,transparent)}
+.pod .box b{display:block;font-family:"Saira Condensed",sans-serif;font-size:20px;line-height:1.1}
+.pod .box span{font-family:"Saira Condensed",sans-serif;font-weight:800;font-size:28px}
+.pod.p1 .box{min-height:150px}.pod.p2 .box{min-height:116px}.pod.p3 .box{min-height:96px}
+.crown{display:block;font-size:26px;color:var(--gold);text-shadow:0 0 12px var(--gold);height:30px}
+.rk{width:100%;border-collapse:separate;border-spacing:0 6px;font-family:"Saira Condensed",sans-serif;font-size:19px}
+.rk th{font-weight:600;color:var(--mute);font-size:15px;text-align:left;padding:0 10px}
+.rk td{padding:9px 10px;background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 35%,transparent),rgba(0,0,0,.35));border-block:1px solid color-mix(in srgb,var(--rc) 70%,transparent)}
+.rk td:first-child{border-left:1px solid color-mix(in srgb,var(--rc) 70%,transparent);border-radius:8px 0 0 8px}
+.rk td:last-child{border-right:1px solid color-mix(in srgb,var(--rc) 70%,transparent);border-radius:0 8px 8px 0;text-align:center}
+.up{color:var(--ok)}.dn{color:var(--g)}.eq{color:#ccc}
+.live{color:var(--g);font-family:"Saira Condensed",sans-serif;font-weight:700;font-size:20px;animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.4}}
+.feed li{display:flex;gap:10px}
+.feed .dot{width:9px;height:9px;border-radius:50%;margin-top:8px;flex:none;background:var(--dc);box-shadow:0 0 8px var(--dc)}
+.feed b.p{color:var(--ok)}
+.feed li.new{animation:fi .6s ease}
+@keyframes fi{from{opacity:0;transform:translateY(-8px)}}
+.gp{--gp:#ff2b2b;--ga:#111}
+.banner{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:22px;align-items:center;padding:28px;border-radius:14px;background:linear-gradient(120deg,color-mix(in srgb,var(--gp) 60%,#000),color-mix(in srgb,var(--gp) 20%,#000) 70%);border:1px solid var(--gp);box-shadow:0 0 26px color-mix(in srgb,var(--gp) 45%,transparent)}
+.crest{width:120px;height:132px}
+.banner h1{font-size:clamp(36px,6vw,66px);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+.banner p{margin:6px 0 0;font-size:19px}
+.banner small{display:block;margin-top:8px;color:#e8e8ee}
+.join{border-color:#fff;background:rgba(0,0,0,.3)}
+.gp .panel{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px color-mix(in srgb,var(--gp) 45%,transparent),0 0 18px color-mix(in srgb,var(--gp) 20%,transparent)}
+.vid{aspect-ratio:16/9;border-radius:10px;position:relative;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--gp) 35%,#000),#050506 70%);display:flex;align-items:flex-start;padding:12px;font-weight:600}
+.vid::after{content:"";position:absolute;left:50%;top:52%;width:66px;height:46px;margin:-23px 0 0 -33px;border-radius:12px;background:var(--gp) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 46'%3E%3Cpath d='M26 14l16 9-16 9z' fill='%23fff'/%3E%3C/svg%3E") center/100% no-repeat}
+.staff{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.lead{grid-row:span 3;border:1px solid var(--gold);border-radius:10px;padding:14px;text-align:center;background:rgba(255,255,255,.03);position:relative}
+.lead .lb2{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#f7d77c,#c99a2e);color:#111;font-family:"Saira Condensed",sans-serif;font-weight:700;padding:2px 12px;border-radius:0 0 8px 8px;white-space:nowrap}
+.lead svg{width:100%;max-width:140px;margin:26px auto 6px;display:block}
+.person{display:flex;gap:10px;align-items:center;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px;background:rgba(255,255,255,.03)}
+.person svg{width:46px;height:46px;border-radius:8px;background:#2a2a30;flex:none}
+.person small{display:block;color:var(--mute);font-size:13px}
+.person.openspot{justify-content:center;border-style:dashed;color:var(--mute);min-height:68px}
+.feat{border-color:var(--gp);box-shadow:0 0 12px color-mix(in srgb,var(--gp) 40%,transparent)}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;padding:10px 12px;font-family:"Saira Condensed",sans-serif;font-size:19px;background:color-mix(in srgb,var(--gp) 22%,transparent);border-block:1px solid var(--gp)}
+.tbl td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.loc{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.lc{cursor:pointer;display:block;border-radius:14px;padding:22px;text-align:center;border:1px solid var(--lc);background:linear-gradient(160deg,color-mix(in srgb,var(--lc) 25%,#000),#08080b 70%);box-shadow:0 0 22px color-mix(in srgb,var(--lc) 40%,transparent);transition:transform .2s,box-shadow .2s}
+.lc:hover,.lc:focus-visible{transform:translateY(-4px);box-shadow:0 0 34px color-mix(in srgb,var(--lc) 65%,transparent)}
+.lc svg{width:96px;height:106px}
+.lc h3{font-size:28px;margin:10px 0 4px}
+.lc p{margin:0;color:#cfcfd6}
+.lc .sw{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.lc .sw i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,.4)}
+footer{color:var(--mute);font-size:14px;padding:22px clamp(14px,3vw,34px);border-top:1px solid var(--edge);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(prefers-reduced-motion:reduce){.live,.feed li.new{animation:none}.lc{transition:none}}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.lb{grid-template-columns:1fr}.g3{grid-template-columns:1fr}}
+@media(max-width:820px){.shell{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid rgba(255,43,43,.5);padding:0;position:sticky;top:64px;z-index:9;background:rgba(0,0,0,.9)}.side nav{display:flex;overflow-x:auto;position:static}.side a{border-left:0;border-bottom:3px solid transparent;padding:12px 14px;white-space:nowrap;font-size:18px}.side a[aria-current=page]{border-bottom-color:var(--g)}.side small{display:none}.top .sub,.top .sep{display:none}.banner{grid-template-columns:80px minmax(0,1fr)}.banner .join{grid-column:1/-1}.crest{width:80px;height:90px}.g2{grid-template-columns:1fr}}
+@media(max-width:560px){.g4{grid-template-columns:1fr 1fr}.fr{grid-template-columns:1fr;gap:4px}.pod .box b{font-size:16px}.top time{display:none}.staff{grid-template-columns:1fr}.lead{grid-row:auto}.rk{font-size:16px}.rk .hide{display:none}}
+</style>
+</head>
+<body>
+<div class="demo">Concept mock-up for a made-up gym, built by TheProffit from a system he designs for a live boxing league. Names and numbers are samples.</div>
+<header class="top">
+  <div class="brand">CINDERLINE <b>BOXING</b></div><span class="sep"></span><span class="sub">CONTROL CENTER</span>
+  <time id="clock"></time>
+</header>
+<div class="shell">
+<aside class="side"><nav aria-label="Sections" id="nav">
+  <small>Staff</small>
+  <a href="#dashboard">Dashboard</a><a href="#signup">Class sign-up</a><a href="#schedule">Schedule</a><a href="#roster">Members</a>
+  <small>Public screens</small>
+  <a href="#leaderboard">Leaderboard</a><a href="#gym">Gym page</a><a href="#locations">Locations</a>
+</nav></aside>
+<main>
+
+<section class="view" id="v-dashboard">
+  <div class="vh"><div><h1>Dashboard</h1><p>Everything happening in the gym today, on one screen.</p></div></div>
+  <div class="grid g4">
+    <div class="panel stat"><span>Active members</span><b>312</b></div>
+    <div class="panel stat"><span>Classes this week</span><b>24</b></div>
+    <div class="panel stat"><span>Sign-ups today</span><b id="su">18</b></div>
+    <div class="panel stat"><span>Trial bookings</span><b>6</b></div>
+  </div>
+  <div class="grid g4" style="margin-top:16px" id="clsTiles"></div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="panel"><h2>Check-ins: 6 PM Bag &amp; Mitts</h2><ul class="list" id="checkins"></ul></div>
+    <div class="panel"><h2>Recent activity</h2><ul class="list" id="activity"></ul></div>
+    <div class="panel chat"><h2>Coach chat</h2><ul class="list" id="chat"></ul>
+      <form class="send" id="chatF"><input id="chatIn" aria-label="Message the coaches" placeholder="Message the coaches..." autocomplete="off"><button class="btn" type="submit">Send</button></form></div>
+  </div>
+</section>
+
+<section class="view" id="v-signup">
+  <div class="vh"><div><h1>Class sign-up</h1><p>Members sign up from their phone. Their card fills in the form for them.</p></div></div>
+  <div class="board"><div class="clip"></div>
+    <div class="sheet">
+      <span class="logo2">Cinderline<i>Boxing</i></span>
+      <h3>Class sign-up</h3>
+      <div class="lic">
+        <div class="cap">AUTO-FILLED FROM YOUR MEMBER CARD</div>
+        <svg viewBox="0 0 88 104" aria-hidden="true"><circle cx="44" cy="40" r="20" fill="#0d0d10"/><path d="M8 104q36-56 72 0z" fill="#0d0d10"/></svg>
+        <dl><div><dt>Name</dt><dd>Maria Santos</dd></div><div><dt>Member</dt><dd>#0427</dd></div><div><dt>Level</dt><dd>Intermediate</dd></div><div><dt>Stance</dt><dd>Orthodox</dd></div></dl>
+      </div>
+      <form id="suF" novalidate>
+        <div class="fr"><label for="cls">Class</label><select id="cls"></select></div>
+        <div class="fr"><label>Time preference</label><div class="chips" id="pref"><button type="button" aria-pressed="true">No preference</button><button type="button" aria-pressed="false">Early</button><button type="button" aria-pressed="false">Late</button></div></div>
+        <div class="fr"><label for="partner">Partner request</label><input id="partner" placeholder="Optional training partner"></div>
+        <button class="btn big" type="submit" style="margin-top:14px"><span class="hex"></span>Sign up for class</button>
+        <p class="note">New here? Signing up books your free trial class.</p>
+      </form>
+      <div class="stamp" id="stamp" role="status">SIGNED UP</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-schedule">
+  <div class="vh"><div><h1>Schedule</h1><p>This week's classes. Colors match each class type.</p></div></div>
+  <div class="panel scroll"><div class="cal" id="cal"></div></div>
+</section>
+
+<section class="view" id="v-roster">
+  <div class="vh"><div><h1>Members</h1><p>Every member card, with attendance and streaks.</p></div><div class="filters" id="lvF"></div></div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="view lbwrap" id="v-leaderboard">
+  <div class="vh"><div><h1>Members leaderboard</h1><p>Points for check-ins, sparring rounds and gym challenges. Shown on the gym TV.</p></div><span class="season">DECEMBER</span></div>
+  <div class="lb">
+    <div class="panel"><h2>Overall standings</h2><div class="podium" id="podium"></div>
+      <table class="rk"><thead><tr><th>Rank</th><th>Member</th><th>Points</th><th class="hide">Classes</th><th class="hide">Challenges</th><th>Move</th></tr></thead><tbody id="rk"></tbody></table></div>
+    <div class="grid">
+      <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Live points feed</h2><span class="live">● LIVE</span></div><ul class="list feed" id="feed"></ul></div>
+      <div class="panel"><h2>Streak leaders</h2><ul class="list" id="streaks"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="view gp" id="v-gym">
+  <div class="vh"><a class="btn" href="#locations">‹ All locations</a></div>
+  <div class="banner">
+    <svg class="crest" viewBox="0 0 120 132" aria-hidden="true"><path d="M60 4 112 20v46c0 30-22 52-52 62C30 118 8 96 8 66V20z" fill="var(--ga)" stroke="#fff" stroke-width="4"/><path d="M60 16 100 28v38c0 24-17 41-40 50C37 107 20 90 20 66V28z" fill="var(--gp)"/><text x="60" y="76" text-anchor="middle" font-family="Saira Condensed,sans-serif" font-weight="800" font-size="40" fill="#fff">CB</text></svg>
+    <div><h1 id="gName">Cinderline Downtown</h1><p>Hit hard. Train smart.</p><small><b id="gMem">148</b> members · <b>5</b> coaches · Mon to Sat</small></div>
+    <a class="btn join" href="#signup">Book a free class</a>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="panel"><h2>About</h2><p style="margin-top:0;color:#d4d4da">A neighborhood boxing club with fundamentals, technical sparring, youth boxing and conditioning. First class is free.</p><div class="vid">Gym tour (video embed)</div></div>
+    <div class="panel"><h2>Coaching staff</h2><div class="staff" id="staff"></div></div>
+    <div class="panel"><h2>Featured members</h2><div class="grid" id="feat"></div></div>
+  </div>
+  <div class="panel" style="margin-top:16px"><h2>Competition team</h2><div class="scroll"><table class="tbl"><thead><tr><th>Member</th><th>Division</th><th>Sparring record</th></tr></thead><tbody id="team"></tbody></table></div></div>
+</section>
+
+<section class="view" id="v-locations">
+  <div class="vh"><div><h1>Locations</h1><p>Each location keeps its own colors. Pick one to open its page.</p></div></div>
+  <div class="loc" id="locs"></div>
+</section>
+
+</main>
+</div>
+<footer><span>Cinderline Boxing is a made-up gym for this mock-up. Nothing on this page sends or saves data.</span><span>Built by <a href="../">TheProffit</a></span></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const face=()=>`<svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="34" r="15" fill="#3a3a44"/><path d="M12 84q30-44 60 0z" fill="#3a3a44"/></svg>`;
+const tick=()=>{$('clock').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};tick();setInterval(tick,30000);
+const types={Fundamentals:"#ff2b2b",Sparring:"#2f7bff","Bag & Mitts":"#f3c14b",Youth:"#35e07a",Conditioning:"#b05cff"};
+const tiles=[["Fundamentals","Open",14,20],["Sparring","Open",8,12],["Youth","Full",16,16],["Conditioning","Closed",0,18]];
+$('clsTiles').innerHTML=tiles.map(t=>`<div class="panel cls"><h3>${t[0]}</h3><div class="st">Tonight</div><div class="row"><span class="tag ${t[1].toLowerCase()}">${t[1]}</span><span>${t[2]}/${t[3]}</span></div><div class="bar"><i style="width:${t[2]/t[3]*100}%;background:${types[t[0]]};box-shadow:0 0 10px ${types[t[0]]}"></i></div></div>`).join('');
+const ci=[["Maria Santos","on"],["Devon Price","on"],["Ari Kowalski","wait"],["Lena Ortiz","on"],["Sam Whitaker",""]];
+$('checkins').innerHTML=ci.map(c=>`<li><span class="light ${c[1]}"></span>${c[0]}<small>${c[1]==='on'?'Checked in':c[1]==='wait'?'On the way':'Not checked in'}</small></li>`).join('');
+const act=[["Maria Santos signed up for Bag & Mitts","2 minutes ago"],["Trial booked: Jordan Lee, Saturday sparring","9 minutes ago"],["Youth Boxing is full (16 of 16)","24 minutes ago"],["Coach Theo posted the footwork drill of the week","1 hour ago"]];
+$('activity').innerHTML=act.map(a=>`<li>${a[0]}<small>${a[1]}</small></li>`).join('');
+const chat=[["Rosa","Moving tonight's fundamentals to ring 2."],["Marcus","Sparring headgear restocked."]];
+const drawChat=()=>{$('chat').innerHTML=chat.map(c=>`<li><b>${esc(c[0])}:</b> ${esc(c[1])}</li>`).join('')};drawChat();
+$('chatF').addEventListener('submit',e=>{e.preventDefault();const v=$('chatIn').value.trim();if(!v)return;chat.push(["You",v]);$('chatIn').value='';drawChat()});
+const days=["Mon","Tue","Wed","Thu","Fri","Sat"],times=["6 AM","10 AM","5 PM","6 PM","7 PM"];
+const ev={"Mon|6 AM":["Fundamentals","Rosa"],"Mon|6 PM":["Bag & Mitts","Theo"],"Tue|5 PM":["Youth","Rosa"],"Tue|7 PM":["Conditioning","June"],"Wed|6 AM":["Fundamentals","Rosa"],"Wed|7 PM":["Sparring","Marcus"],"Thu|5 PM":["Youth","Rosa"],"Thu|6 PM":["Bag & Mitts","Theo"],"Fri|6 AM":["Fundamentals","Rosa"],"Fri|6 PM":["Conditioning","June"],"Sat|10 AM":["Sparring","Marcus"]};
+$('cal').innerHTML='<div></div>'+days.map(d=>`<div class="h">${d}</div>`).join('')+times.map(t=>`<div class="t">${t}</div>`+days.map(d=>{const e=ev[d+'|'+t];return `<div class="c">${e?`<div class="ev" style="border-color:${types[e[0]]};box-shadow:inset 3px 0 0 ${types[e[0]]}"><b style="color:${types[e[0]]}">${e[0]}</b>Coach ${e[1]}</div>`:''}</div>`}).join('')).join('');
+$('cls').innerHTML=Object.entries(ev).map(([k,v])=>`<option>${k.replace('|',' ')} · ${v[0]}</option>`).join('');
+$('pref').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;for(const b of $('pref').children)b.setAttribute('aria-pressed',b===e.target)});
+$('suF').addEventListener('submit',e=>{e.preventDefault();$('stamp').classList.add('on');$('su').textContent=+$('su').textContent+1;setTimeout(()=>$('stamp').classList.remove('on'),3500)});
+const lvC={Beginner:"#35e07a",Intermediate:"#f3c14b",Advanced:"#ff2b2b",Youth:"#2f7bff"};
+const mem=[["Maria Santos","Intermediate",14,9,2023],["Devon Price","Advanced",18,22,2021],["Ari Kowalski","Beginner",6,3,2026],["Lena Ortiz","Advanced",16,12,2022],["Sam Whitaker","Intermediate",9,4,2024],["Noor Haddad","Youth",11,8,2025],["Jordan Lee","Beginner",1,1,2026],["Tomás Rivera","Advanced",20,31,2020]];
+let lv="All";
+const drawRoster=()=>{$('lvF').innerHTML=["All",...Object.keys(lvC)].map(l=>`<button type="button" aria-pressed="${l===lv}">${l}</button>`).join('');
+ $('cards').innerHTML=mem.filter(m=>lv==="All"||m[1]===lv).map(m=>`<div class="panel mem" style="--c:${lvC[m[1]]}">${face()}<h3>${m[0]}</h3><div class="lv">${m[1]}</div><dl><div><dt>Classes</dt><dd>${m[2]}</dd></div><div><dt>Streak</dt><dd>${m[3]}d</dd></div><div><dt>Since</dt><dd>${m[4]}</dd></div></dl></div>`).join('')};
+$('lvF').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){lv=e.target.textContent;drawRoster()}});drawRoster();
+const pc=["#2f7bff","#f3c14b","#ff2b2b","#35e07a","#ff7a1a","#b05cff","#2f7bff","#ff2b2b","#2fd0ff","#f3c14b"];
+const board=[["Tomás Rivera",1240,22,4],["Devon Price",1180,20,3],["Lena Ortiz",1050,18,3],["Maria Santos",980,16,2],["Noor Haddad",920,15,2],["Sam Whitaker",890,13,1],["Ari Kowalski",810,12,1],["Jordan Lee",750,9,1],["Priya Nand",700,10,0],["Caleb Stone",650,8,0]];
+const mv=["","","","up","dn","eq","up","dn","eq","up"];
+const ini=n=>n.split(' ').map(w=>w[0]).join('');
+const drawLB=()=>{board.sort((a,b)=>b[1]-a[1]);
+ document.querySelector('.lbwrap').style.setProperty('--lb',pc[0]);
+ const p=[[board[1],"p2",pc[1]],[board[0],"p1",pc[0]],[board[2],"p3",pc[2]]];
+ $('podium').innerHTML=p.map(([m,c,col])=>`<div class="pod ${c}" style="--pc:${col}"><span class="crown">${c==='p1'?'♛':''}</span><div class="av">${ini(m[0])}</div><div class="box"><b>${c==='p1'?'#1 ':''}${m[0]}</b><span>${m[1]} PTS</span></div></div>`).join('');
+ $('rk').innerHTML=board.slice(3).map((m,i)=>`<tr style="--rc:${pc[i+3]}"><td>${i+4}.</td><td>${m[0]}</td><td>${m[1]} PTS</td><td class="hide">${m[2]}</td><td class="hide">${m[3]}</td><td class="${mv[i+3]}">${mv[i+3]==='up'?'▲':mv[i+3]==='dn'?'▼':'◆'}</td></tr>`).join('')};
+drawLB();
+const feed=[["#35e07a",3,"Devon Price","sparring rounds, 6 PM","2 min ago"],["#2f7bff",1,"Maria Santos","check-in, Bag & Mitts","5 min ago"],["#f3c14b",5,"Lena Ortiz","won the December pad challenge","12 min ago"],["#2f7bff",1,"Noor Haddad","check-in, Youth","15 min ago"]];
+const drawFeed=nw=>{$('feed').innerHTML=feed.slice(0,5).map((f,i)=>`<li class="${nw&&!i?'new':''}" style="--dc:${f[0]}"><span class="dot"></span><span><b class="p">+${f[1]}</b> ${f[2]}, ${f[3]} <small>${f[4]}</small></span></li>`).join('')};drawFeed();
+const pool=[["Sam Whitaker","check-in, Conditioning",1],["Ari Kowalski","sparring rounds, Saturday",3],["Jordan Lee","first class done",2],["Maria Santos","sparring rounds, 7 PM",3]];let pi=0;
+setInterval(()=>{if(!$('v-leaderboard').classList.contains('on'))return;const q=pool[pi++%pool.length];feed.unshift(["#35e07a",q[2],q[0],q[1],"just now"]);const m=board.find(b=>b[0]===q[0]);if(m)m[1]+=q[2];drawFeed(true);drawLB()},6000);
+$('streaks').innerHTML=[["Tomás Rivera","31 days"],["Devon Price","22 days"],["Lena Ortiz","12 days"]].map(s=>`<li style="display:flex;justify-content:space-between"><span>${s[0]}</span><b style="font-family:'Saira Condensed',sans-serif;font-size:20px;color:var(--gold)">${s[1]}</b></li>`).join('');
+const locs=[["Cinderline Downtown","#ff2b2b","#111",148],["Cinderline Eastside","#2f7bff","#0b1a3a",96],["Cinderline Harbor","#f3c14b","#2a1d05",68]];
+const crest=(p,a)=>`<svg viewBox="0 0 120 132" aria-hidden="true"><path d="M60 4 112 20v46c0 30-22 52-52 62C30 118 8 96 8 66V20z" fill="${a}" stroke="#fff" stroke-width="4"/><path d="M60 16 100 28v38c0 24-17 41-40 50C37 107 20 90 20 66V28z" fill="${p}"/><text x="60" y="76" text-anchor="middle" font-family="Saira Condensed,sans-serif" font-weight="800" font-size="40" fill="#fff">CB</text></svg>`;
+$('locs').innerHTML=locs.map((l,i)=>`<button class="lc" type="button" data-i="${i}" style="--lc:${l[1]}">${crest(l[1],l[2])}<h3>${l[0]}</h3><p>${l[3]} members</p><div class="sw"><i style="background:${l[1]}"></i><i style="background:${l[2]}"></i></div></button>`).join('');
+const setGym=i=>{const l=locs[i],g=$('v-gym');g.style.setProperty('--gp',l[1]);g.style.setProperty('--ga',l[2]);$('gName').textContent=l[0];$('gMem').textContent=l[3]};
+$('locs').addEventListener('click',e=>{const b=e.target.closest('.lc');if(b){setGym(+b.dataset.i);location.hash='gym'}});
+$('staff').innerHTML=`<div class="lead"><span class="lb2">HEAD COACH</span><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="32" r="16" fill="#55555f"/><path d="M8 84q34-50 68 0z" fill="#55555f"/></svg><b>Rosa Delgado</b></div>`+[["Sparring coach","Marcus Bell"],["Pad coach","Theo Lindqvist"]].map(s=>`<div class="person">${face()}<span><small>${s[0]}</small><b>${s[1]}</b></span></div>`).join('')+`<div class="person openspot">Open spot</div>`;
+$('feat').innerHTML=[["Featured #1","Tomás Rivera",1],["","Lena Ortiz",0],["","Devon Price",0]].map(f=>`<div class="person ${f[2]?'feat':''}">${face()}<span>${f[0]?`<small>${f[0]} ★</small>`:''}<b>${f[1]}</b></span></div>`).join('');
+$('team').innerHTML=[["Tomás Rivera","Middleweight","11 - 2"],["Devon Price","Welterweight","9 - 3"],["Lena Ortiz","Lightweight","8 - 2"],["Maria Santos","Featherweight","4 - 1"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+const views=["dashboard","signup","schedule","roster","leaderboard","gym","locations"];
+const route=()=>{const h=location.hash.slice(1),v=views.includes(h)?h:"dashboard";for(const x of views)$('v-'+x).classList.toggle('on',x===v);for(const a of $('nav').querySelectorAll('a')){if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#cls,#partner').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

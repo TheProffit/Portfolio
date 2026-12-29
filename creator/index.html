@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moss &amp; Solder</title>
+<meta name="claude:search" content="A demo website for a made-up YouTube maker channel called Moss and Solder, about building small electronics and garden gadgets. Visitors watch the latest video, browse episodes by series, check the upload schedule, meet the crew and send a sponsorship or collab inquiry. Loud, bold pop style with thick black outlines, hard shadows, stickers, a scrolling ticker, moss green, orange and yellow. A creator channel landing page sample for a web design portfolio.">
+<meta name="description" content="Demo website for a made-up creator channel. Built by TheProffit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fffdf6;--ink:#111;--moss:#2f7d32;--org:#ff6b1a;--yel:#ffd400;--pink:#ff8fc7;--sky:#7cc6ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+a{color:inherit}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:.98;margin:0 0 .4em}
+h2{font-size:clamp(38px,6.5vw,72px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.demo{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:6px 12px}
+header{background:var(--bg);position:sticky;top:0;z-index:5;border-bottom:3px solid var(--ink)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;flex-wrap:wrap}
+.logo{font-family:"Archivo Black",sans-serif;font-size:24px;text-decoration:none;background:var(--moss);color:#fff;padding:4px 12px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transform:rotate(-2deg)}
+.logo i{color:var(--yel);font-style:normal}
+nav{display:flex;gap:8px;overflow-x:auto;padding:6px 6px 10px}
+nav a{text-decoration:none;font-weight:700;padding:8px 14px;border:3px solid var(--ink);background:#fff;white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}
+nav a:hover{background:var(--yel);transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:4px solid var(--org);outline-offset:3px}
+.hero{background:var(--moss);color:#fff;border-bottom:3px solid var(--ink);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;padding-block:52px 64px}
+.hero h1{font-size:clamp(48px,8.5vw,104px);text-shadow:5px 5px 0 var(--ink)}
+.hero h1 em{font-style:normal;color:var(--yel)}
+.hero p{font-size:19px;margin:0 0 24px;max-width:30em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;background:var(--yel);color:var(--ink);font:400 18px "Archivo Black",sans-serif;text-decoration:none;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn.o{background:var(--org);margin-left:12px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.stats div{background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:8px 14px;font-weight:700}
+.stats b{font-family:"Archivo Black",sans-serif;font-size:26px;font-weight:400;display:block;line-height:1}
+.stats div:nth-child(2){transform:rotate(2deg);background:var(--pink)}.stats div:nth-child(3){transform:rotate(-2deg);background:var(--sky)}
+.player{border:4px solid var(--ink);box-shadow:10px 10px 0 var(--ink);background:var(--ink);position:relative;transform:rotate(1.5deg)}
+.player svg{display:block;width:100%;height:auto}
+.player .cap{padding:12px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700;background:var(--yel);color:var(--ink);border-top:4px solid var(--ink)}
+.sticker{position:absolute;top:-22px;right:-14px;background:var(--org);color:#fff;font-family:"Archivo Black",sans-serif;padding:10px 14px;border:3px solid var(--ink);border-radius:50%;transform:rotate(12deg);font-size:15px;line-height:1.1;text-align:center;z-index:2}
+.ticker{background:var(--yel);border-bottom:3px solid var(--ink);overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-block;padding:12px 0;font-family:"Archivo Black",sans-serif;font-size:20px;animation:tk 26s linear infinite}
+.ticker span{margin:0 26px}
+@keyframes tk{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}html{scroll-behavior:auto}.btn,nav a{transition:none}}
+section{padding:72px 0}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.tabs button{font:700 16px "Space Grotesk",sans-serif;min-height:46px;padding:0 18px;border:3px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--yel)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px}
+.ep{display:grid;gap:0;text-decoration:none;border:3px solid var(--ink);background:#fff;box-shadow:6px 6px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.ep:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.thumb{aspect-ratio:16/9;position:relative;display:flex;align-items:flex-end;justify-content:flex-end;padding:10px;border-bottom:3px solid var(--ink);overflow:hidden}
+.thumb::before{content:"";position:absolute;left:18px;top:18px;width:54px;height:54px;border-radius:50%;background:var(--yel);border:3px solid var(--ink)}
+.thumb::after{content:"";position:absolute;left:38px;top:33px;border-left:18px solid var(--ink);border-block:12px solid transparent}
+.thumb b{background:var(--ink);color:#fff;font-size:13px;padding:2px 8px}
+.ep div.t{padding:14px 16px}
+.ep h3{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;line-height:1.3;margin:0 0 6px}
+.ep small{font-weight:700;font-size:13px;padding:2px 8px;border:2px solid var(--ink)}
+.sched{background:var(--org);border-block:3px solid var(--ink)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.day{border:3px solid var(--ink);padding:14px 10px;background:#fff;min-height:120px;font-weight:700}
+.day b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:24px}
+.day.on{background:var(--yel);box-shadow:5px 5px 0 var(--ink);transform:rotate(-1.5deg)}
+.day.off{opacity:.55}
+.crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+.mate{display:flex;gap:16px;align-items:center;border:3px solid var(--ink);padding:16px;background:#fff;box-shadow:5px 5px 0 var(--ink)}
+.av{width:72px;height:72px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:"Archivo Black",sans-serif;color:var(--ink);font-size:30px;border:3px solid var(--ink)}
+.mate h3{font-size:24px;margin:0}
+.mate p{margin:0;font-weight:600}
+.biz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:44px}
+.formbox{border:4px solid var(--ink);background:var(--sky);padding:26px;box-shadow:10px 10px 0 var(--ink)}
+form{display:grid;gap:14px}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px "Space Grotesk",sans-serif;padding:12px;border:3px solid var(--ink);background:#fff;color:var(--ink);min-height:50px;border-radius:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#sent{display:none;background:var(--ink);color:var(--yel);padding:14px;font-weight:700}
+.small{font-size:14px;font-weight:600}
+footer{background:var(--ink);color:#fff;padding:30px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+@media(max-width:860px){.hero .wrap,.biz{grid-template-columns:1fr}.week{grid-template-columns:repeat(4,minmax(0,1fr))}.sticker{right:6px}}
+@media(max-width:600px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:1fr}.btn.o{margin:14px 0 0}.player{transform:none}}
+</style>
+</head>
+<body>
+<div class="demo">Demo site for a made-up creator channel. Built by TheProffit. Channel stats and episodes are samples.</div>
+<header><div class="wrap">
+  <a class="logo" href="#top">MOSS <i>&amp;</i> SOLDER</a>
+  <nav aria-label="Main"><a href="#videos">Videos</a><a href="#schedule">Schedule</a><a href="#crew">Crew</a><a href="#work">Work with us</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Small builds. <em>Big</em> sparks.</h1>
+    <p>A maker channel about solar gadgets, garden sensors and fixing things instead of tossing them. New build every Tuesday, live bench every Friday.</p>
+    <a class="btn" href="#videos">Watch the latest</a><a class="btn o" href="#work">Sponsor a build</a>
+    <div class="stats"><div><b>48K</b>subscribers</div><div><b>120+</b>builds</div><div><b>2×</b>a week</div></div>
+  </div>
+  <div class="player">
+    <div class="sticker">NEW<br>EP 121</div>
+    <svg viewBox="0 0 640 360" role="img" aria-label="Video placeholder showing a bold cartoon workbench with a soldering iron, a solar panel and a circuit board">
+      <rect width="640" height="360" fill="#7cc6ff"/>
+      <circle cx="540" cy="70" r="46" fill="#ffd400" stroke="#111" stroke-width="5"/>
+      <rect y="250" width="640" height="110" fill="#ff6b1a" stroke="#111" stroke-width="5"/>
+      <g transform="translate(50 120) rotate(-6)"><rect width="190" height="120" fill="#2f4a8a" stroke="#111" stroke-width="5"/><g stroke="#fff" stroke-width="4"><line x1="63" y1="0" x2="63" y2="120"/><line x1="127" y1="0" x2="127" y2="120"/><line x1="0" y1="60" x2="190" y2="60"/></g></g>
+      <g transform="translate(290 168)"><rect width="160" height="90" fill="#2f7d32" stroke="#111" stroke-width="5"/><circle cx="34" cy="32" r="11" fill="#ffd400" stroke="#111" stroke-width="3"/><circle cx="72" cy="32" r="11" fill="#ff8fc7" stroke="#111" stroke-width="3"/><rect x="20" y="58" width="120" height="14" fill="#111"/></g>
+      <g transform="rotate(-28 540 210)"><rect x="480" y="198" width="150" height="26" rx="13" fill="#ff8fc7" stroke="#111" stroke-width="5"/><rect x="420" y="205" width="64" height="12" fill="#ddd" stroke="#111" stroke-width="4"/></g>
+      <g fill="#ffd400" stroke="#111" stroke-width="3"><path d="M455 175 l10 -22 6 16 14 -8 -6 20z"/></g>
+      <circle cx="320" cy="96" r="42" fill="#ffd400" stroke="#111" stroke-width="5"/><path d="M308 74 l34 22 -34 22z" fill="#111"/>
+    </svg>
+    <div class="cap"><span>Solar-powered soil sensor under $20 (video embed)</span><span>18 min</span></div>
+  </div>
+</div></div>
+<div class="ticker" aria-hidden="true"><div><span>★ NEW BUILD TUESDAY 9 AM</span><span>★ LIVE BENCH FRIDAY 6 PM</span><span>★ SEND US YOUR BROKEN GADGETS</span><span>★ 120+ BUILDS AND COUNTING</span><span>★ NEW BUILD TUESDAY 9 AM</span><span>★ LIVE BENCH FRIDAY 6 PM</span><span>★ SEND US YOUR BROKEN GADGETS</span><span>★ 120+ BUILDS AND COUNTING</span></div></div>
+
+<section id="videos"><div class="wrap">
+  <h2>Pick a series</h2>
+  <div class="tabs" role="group" aria-label="Series filter" id="tabs"></div>
+  <div class="grid" id="eps"></div>
+  <p class="small" style="margin-top:28px">Sample episodes. Each card links to the video on a real site.</p>
+</div></section>
+
+<section id="schedule" class="sched"><div class="wrap">
+  <h2 style="color:#fff;text-shadow:4px 4px 0 #111">This week</h2>
+  <div class="week" id="week"></div>
+</div></section>
+
+<section id="crew"><div class="wrap">
+  <h2>The crew</h2>
+  <div class="crew" id="crewlist"></div>
+</div></section>
+
+<section id="work" style="background:var(--yel);border-top:3px solid var(--ink)"><div class="wrap biz">
+  <div>
+    <h2>Sponsors and collabs</h2>
+    <p style="font-size:19px">One sponsor per build, and only for tools and parts we'd use anyway. Collab ideas from other makers always welcome.</p>
+    <p class="small">Media kit available on request.</p>
+  </div>
+  <div class="formbox">
+  <form id="f" novalidate>
+    <div class="row2">
+      <label>Your name<input id="name" name="name" autocomplete="name"></label>
+      <label>Email<input id="email" name="email" type="email" autocomplete="email"></label>
+    </div>
+    <label>Company or channel<input id="org" name="org" autocomplete="organization"></label>
+    <label>Type<select id="kind" name="kind"><option>Sponsored build</option><option>Collab video</option><option>Product to review</option><option>Something else</option></select></label>
+    <label>Tell us about it<textarea id="msg" name="msg" rows="4"></textarea></label>
+    <button class="btn" type="submit">Send inquiry</button>
+    <p id="sent" role="status">Demo site, so nothing was sent. On a real site this reaches the channel's inbox.</p>
+  </form>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Moss &amp; Solder is a made-up channel for a website demo.</span>
+  <span>Site by <a href="../">TheProffit</a></span>
+</div></footer>
+
+<script>
+{
+const series={"Solar":"#7cc6ff","Garden tech":"#2f7d32","Repair":"#ff6b1a","Live bench":"#ff8fc7"};
+const eps=[
+ ["Solar","Solar-powered soil sensor under $20","18 min"],
+ ["Repair","Bringing a dead lamp back with one capacitor","12 min"],
+ ["Garden tech","Rain barrel level meter you can read from the porch","22 min"],
+ ["Live bench","Friday bench: your broken gadgets, fixed live","1 hr 40 min"],
+ ["Solar","Pocket solar charger, take two","15 min"],
+ ["Garden tech","Auto-watering for three tomato plants","19 min"],
+ ["Repair","Headphones with one dead side","9 min"],
+ ["Solar","Shed lights that run all winter","24 min"]];
+let pick="All";
+const tabs=document.getElementById('tabs'),grid=document.getElementById('eps');
+const draw=()=>{
+ tabs.innerHTML=["All",...Object.keys(series)].map(s=>`<button type="button" aria-pressed="${s===pick}">${s}</button>`).join('');
+ grid.innerHTML=eps.filter(e=>pick==="All"||e[0]===pick).map(e=>`<a class="ep" href="#top"><div class="thumb" style="background:${series[e[0]]}"><b>${e[2]}</b></div><div class="t"><h3>${e[1]}</h3><small style="background:${series[e[0]]}">${e[0]}</small></div></a>`).join('');
+};
+tabs.addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){pick=e.target.textContent;draw()}});
+draw();
+const days=[["Mon",""],["Tue","New build, 9 AM"],["Wed","Community post"],["Thu",""],["Fri","Live bench, 6 PM"],["Sat","Short of the week"],["Sun",""]];
+document.getElementById('week').innerHTML=days.map(d=>`<div class="day ${d[1]?'on':'off'}"><b>${d[0]}</b>${d[1]||'Off'}</div>`).join('');
+const crew=[["Ines","Host and builder","#ffd400"],["Dev","Camera and edit","#ff8fc7"],["Tamsin","Parts and research","#7cc6ff"]];
+document.getElementById('crewlist').innerHTML=crew.map(c=>`<div class="mate"><div class="av" style="background:${c[2]}">${c[0][0]}</div><div><h3>${c[0]}</h3><p>${c[1]}</p></div></div>`).join('');
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').style.display='block';e.target.reset()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
