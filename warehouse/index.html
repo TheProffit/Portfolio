@@ -108,6 +108,8 @@ footer a{color:var(--cy)}
 @media(max-width:1280px){.layout{grid-template-columns:270px minmax(0,1fr)}.layout>.right{grid-column:1/-1;grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.layout>.left{order:2;grid-template-columns:1fr 1fr}.layout>.right{grid-template-columns:1fr}.stage{height:440px}header .title{display:none}}
 @media(max-width:600px){.kpis{grid-template-columns:1fr 1fr}.layout>.left{grid-template-columns:1fr}.stage{height:380px}.card3{left:12px;right:12px;width:auto;top:auto;bottom:56px}.hint{display:none}.kpi b{font-size:20px}}
+.nogl.flat{display:block;inset:56px 12px 52px;padding:0;overflow:auto;text-align:left}
+@media(max-width:600px){header{gap:10px;padding:10px 14px}.stage{height:auto;display:flex;flex-direction:column}.tools{position:static;padding:12px 12px 0}.tools button{flex:1 1 auto}#gl{position:relative;inset:auto;height:340px}.legend3{position:static;margin:0 12px 12px;align-self:flex-start}.nogl.flat{position:static;max-height:none;overflow:visible;padding:12px}.ph{flex-wrap:wrap}.card3{position:fixed;left:10px;right:10px;bottom:10px;top:auto;width:auto;z-index:20}}
 </style>
 </head>
 <body>
@@ -280,8 +282,8 @@ try{
  // camera orbit
  const tgt=new T.Vector3(0,1,0),def={th:.78,ph:1.0,r:36};let o={...def},tgtGoal=null;
  const place=()=>{cam.position.set(tgt.x+o.r*Math.sin(o.ph)*Math.sin(o.th),tgt.y+o.r*Math.cos(o.ph),tgt.z+o.r*Math.sin(o.ph)*Math.cos(o.th));cam.lookAt(tgt)};
- const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
- const ro=new ResizeObserver(size);ro.observe(stage);size();place();
+ const size=()=>{const w=cv.clientWidth||stage.clientWidth,h=cv.clientHeight||stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+ const ro=new ResizeObserver(size);ro.observe(cv);size();place();
  const ray=new T.Raycaster(),ptr=new T.Vector2();
  const hit=(e,objs)=>{const r=cv.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ptr,cam);return ray.intersectObjects(objs,true)[0]};
  const palList=()=>Object.values(pal),slotList=Object.values(slotMesh);
@@ -317,7 +319,7 @@ try{
  /* 2D fallback floor map when WebGL is off */
  $('gl').style.display='none';
  {const h=document.querySelector('.hint');if(h)h.style.display='none'}
- const n=$('nogl');n.style.display='block';n.style.position='absolute';n.style.inset='56px 12px 52px';n.style.padding='0';n.style.overflow='auto';n.style.textAlign='left';
+ const n=$('nogl');n.classList.add('flat');$('stage').classList.add('flatmode');
  let sel2=null;
  const card=$('card3');
  const show=id=>{const l=lots.find(x=>x.id===id);if(!l){card.classList.remove('on');return}const s=st(l.exp),d=left(l.exp);card.innerHTML=`<h3>${l.slot}<button class="x3" type="button" aria-label="Close" id="cx">×</button></h3><div class="st ${s}" style="margin-top:4px">${stName[s]}</div><dl><dt>Product</dt><dd>${esc(prods[l.sku][0])}</dd><dt>Lot</dt><dd class="mono">${esc(l.lot)}</dd><dt>Date code</dt><dd>${fmt(l.exp)}</dd><dt>Days left</dt><dd style="color:${stCss[s]}">${d}</dd><dt>Cases</dt><dd>${l.qty}</dd></dl><div style="color:var(--mute);font-size:12px">Tap an empty bay to move this pallet there.</div>`;card.classList.add('on');$('cx').onclick=()=>{sel2=null;card.classList.remove('on');draw2()}};
