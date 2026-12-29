@@ -316,6 +316,7 @@ try{
 }catch(err){
  /* 2D fallback floor map when WebGL is off */
  $('gl').style.display='none';
+ {const h=document.querySelector('.hint');if(h)h.style.display='none'}
  const n=$('nogl');n.style.display='block';n.style.position='absolute';n.style.inset='56px 12px 52px';n.style.padding='0';n.style.overflow='auto';n.style.textAlign='left';
  let sel2=null;
  const card=$('card3');
